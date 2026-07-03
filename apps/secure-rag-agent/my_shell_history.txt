@@ -1,0 +1,615 @@
+    1  openn apikey 
+    2  gcloud services enable cloudresourcemanager.googleapis.com --project=orghide
+    3  gcloud projects add-iam-policy-binding orghide     --member="user:huxleysee@gmail.com"     --role="roles/editor"
+    4  gcloud services enable cloudresourcemanager.googleapis.com --project=orghide
+    5  gcloud services enable iam.googleapis.com --project=orghide
+    6  gcloud projects add-iam-policy-binding orghide     --member="user:huxleysee@gmail.com"     --role="roles/owner"
+    7  gcloud projects get-iam-policy orghide     --flatten="bindings[].members"     --format="table(bindings.role)"     --filter="bindings.members:huxleysee@gmail.com"
+    8  cloudresourcemanager.googleapis.com
+    9  gcloud projects add-iam-policy-binding orghide     --member="user:huxleysee@gmail.com"     --role="roles/owner"
+   10  gcloud projects add-iam-policy-binding gen-lang-client-0858104914     --member="user:huxleysee@gmail.com"     --role="roles/owner"
+   11  # Check orghide
+   12  gcloud projects get-iam-policy orghide --filter="bindings.role:roles/owner"
+   13  # Check gen-lang-client-0858104914
+   14  gcloud projects get-iam-policy gen-lang-client-0858104914 --filter="bindings.role:roles/owner"
+   15  gcloud config set project orghide
+   16  gcloud services enable aiplatform.googleapis.com generativelanguage.googleapis.com cloudresourcemanager.googleapis.com serviceusage.googleapis.com iam.googleapis.com iamcredentials.googleapis.com compute.googleapis.com artifactregistry.googleapis.com storage.googleapis.com logging.googleapis.com monitoring.googleapis.com
+   17  gcloud services enable     aiplatform.googleapis.com     vision.googleapis.com     language.googleapis.com     speech.googleapis.com     texttospeech.googleapis.com     translate.googleapis.com     documentai.googleapis.com
+   18  gcloud projects add-iam-policy-binding orghide     --member='user:huxleysee@gmail.com'     --role='roles/cloudaicompanion.user'
+   19  gcloud gemini gemini-gcp-enablement-settings update defaultGcaInstanceSetting-a6e5c105-e8e9-4c9e-9870-3e1075ee5faa     --location=global     --no-disable-web-grounding
+   20  npm install -g @google/gemini-cli
+   21  gcloud projects add-iam-policy-binding orghide     --member='allAuthenticatedUsers'     --role='roles/cloudaicompanion.user'
+   22  gcloud projects add-iam-policy-binding orghide     --member='allAuthenticatedUsers'     --role='roles/aiplatform.user'
+   23  gcloud gemini gemini-gcp-enablement-settings update defaultGcaInstanceSetting-a6e5c105-e8e9-4c9e-9870-3e1075ee5faa     --location=global     --web-grounding-type=grounding-with-google-search     --release-channel=experimental
+   24  gcloud projects add-iam-policy-binding orghide     --member='serviceAccount:573465766229-compute@developer.gserviceaccount.com'     --role='roles/cloudaicompanion.user'
+   25  # 1. Grant Gemini & Vertex access to ALL users and service accounts
+   26  gcloud projects add-iam-policy-binding orghide     --member='allAuthenticatedUsers'     --role='roles/cloudaicompanion.user'
+   27  gcloud projects add-iam-policy-binding orghide     --member='allAuthenticatedUsers'     --role='roles/aiplatform.user'
+   28  # 2. Activate Web Grounding and Experimental features globally
+   29  gcloud gemini gemini-gcp-enablement-settings update defaultGcaInstanceSetting-a6e5c105-e8e9-4c9e-9870-3e1075ee5faa     --location=global     --web-grounding-type=grounding-with-google-search     --release-channel=experimental
+   30  unset GEMINI_API_KEY GOOGLE_API_KEYunset GEMINI_API_KEY GOOGLE_API_KEY
+   31  # Set your project context
+   32  gcloud config set project orghide
+   33  # Grant roles to ALL users and service accounts
+   34  gcloud projects add-iam-policy-binding orghide     --member='allAuthenticatedUsers'     --role='roles/cloudaicompanion.user'
+   35  gcloud projects add-iam-policy-binding orghide     --member='allAuthenticatedUsers'     --role='roles/aiplatform.user'
+   36  # Update settings to enable all features
+   37  gcloud gemini gemini-gcp-enablement-settings update defaultGcaInstanceSetting-a6e5c105-e8e9-4c9e-9870-3e1075ee5faa     --location=global     --web-grounding-type=grounding-with-google-search     --release-channel=experimental
+   38  #!/bin/bash
+   39  echo "🚀 Enabling all Gemini models and features for all users..."
+   40  echo "============================================================"
+   41  # 1. Set your project context
+   42  echo "📁 Setting project context..."
+   43  gcloud config set project orghide
+   44  gcloud config set compute/region us-central1
+   45  # 2. Enable required APIs
+   46  echo "🔌 Enabling required APIs..."
+   47  gcloud services enable aiplatform.googleapis.com
+   48  gcloud services enable cloudaicompanion.googleapis.com
+   49  gcloud services enable vertexai.googleapis.com
+   50  # 3. Wait for APIs to enable
+   51  echo "⏳ Waiting for APIs to propagate..."
+   52  sleep 10
+   53  # 4. Grant roles to ALL users and service accounts
+   54  echo "🔑 Granting Cloud AI Companion User role to all authenticated users..."
+   55  gcloud projects add-iam-policy-binding orghide     --member='allAuthenticatedUsers'     --role='roles/cloudaicompanion.user'
+   56  echo "🔑 Granting Vertex AI User role to all authenticated users..."
+   57  gcloud projects add-iam-policy-binding orghide     --member='allAuthenticatedUsers'     --role='roles/aiplatform.user'
+   58  echo "🔑 Granting AI Platform User role to all authenticated users..."
+   59  gcloud projects add-iam-policy-binding orghide     --member='allAuthenticatedUsers'     --role='roles/aiplatform.user'
+   60  # 5. Grant roles to ALL service accounts in the project
+   61  echo "🔑 Granting roles to all service accounts..."
+   62  for SA in $(gcloud iam service-accounts list --format="value(email)"); do     echo "  → Granting roles to $SA";     gcloud projects add-iam-policy-binding orghide         --member="serviceAccount:$SA"         --role='roles/cloudaicompanion.user';     gcloud projects add-iam-policy-binding orghide         --member="serviceAccount:$SA"         --role='roles/aiplatform.user'; done
+   63  # 6. Update settings to enable all features
+   64  echo "🌐 Configuring Gemini settings with all features enabled..."
+   65  gcloud gemini gemini-gcp-enablement-settings update defaultGcaInstanceSetting-a6e5c105-e8e9-4c9e-9870-3e1075ee5faa     --location=global     --web-grounding-type=grounding-with-google-search     --release-channel=experimental     --no-disable-web-grounding
+   66  # 7. If the update fails, create the settings
+   67  if [ $? -ne 0 ]; then     echo "⚙️ Creating new Gemini settings instead...";     gcloud gemini gemini-gcp-enablement-settings create defaultGcaInstanceSetting-a6e5c105-e8e9-4c9e-9870-3e1075ee5faa         --location=global         --web-grounding-type=grounding-with-google-search         --release-channel=experimental         --description="Full Gemini features enabled for all users"; fi
+   68  # 8. Grant Viewer access to all Authenticated Users for public access
+   69  echo "📊 Granting Viewer access to all authenticated users..."
+   70  gcloud projects add-iam-policy-binding orghide     --member='allAuthenticatedUsers'     --role='roles/viewer'
+   71  # 9. Enable Gemini for Google Cloud Console
+   72  echo "💡 Enabling Gemini in Google Cloud Console..."
+   73  gcloud gemini gemini-gcp-enablement-settings update defaultGcaInstanceSetting-a6e5c105-e8e9-4c9e-9870-3e1075ee5faa     --location=global     --enable-gemini
+   74  # 10. Verify everything
+   75  echo "✅ Verification..."
+   76  echo ""
+   77  echo "📋 Enabled APIs:"
+   78  gcloud services list --enabled | grep -E "aiplatform|cloudaicompanion|vertexai"
+   79  echo ""
+   80  echo "📋 IAM Bindings (allAuthenticatedUsers):"
+   81  gcloud projects get-iam-policy orghide     --flatten="bindings[].members"     --filter="bindings.members:allAuthenticatedUsers"
+   82  echo ""
+   83  echo "📋 Gemini Settings:"
+   84  gcloud gemini gemini-gcp-enablement-settings list --location=global
+   85  echo ""
+   86  echo "============================================================"
+   87  echo "✅ Setup complete! All Gemini features are now enabled for all users."
+   88  echo ""
+   89  echo "📌 Next steps:"
+   90  echo "  1. In Termux, run: export GOOGLE_CLOUD_PROJECT=orghide"
+   91  echo "  2. Run: gemini --model=gemini-2.0-flash"
+   92  echo "  3. Test with: /temp Hello! Are all features enabled?"
+   93  echo "============================================================"
+   94  gcloud config set project orghide
+   95  #!/bin/bash
+   96  echo "🚀 Enabling all Gemini models and features for all users..."
+   97  echo "============================================================"
+   98  # 1. Set your project context
+   99  echo "📁 Setting project context..."
+  100  gcloud config set project orghide
+  101  gcloud config set compute/region us-central1
+  102  # 2. Enable required APIs
+  103  echo "🔌 Enabling required APIs..."
+  104  gcloud services enable aiplatform.googleapis.com --project=orghide
+  105  gcloud services enable cloudaicompanion.googleapis.com --project=orghide
+  106  gcloud services enable vertexai.googleapis.com --project=orghide
+  107  # 3. Wait for APIs to enable
+  108  echo "⏳ Waiting for APIs to propagate..."
+  109  sleep 15
+  110  # 4. Check if APIs are enabled
+  111  echo "✅ Verifying enabled APIs..."
+  112  gcloud services list --enabled --project=orghide | grep -E "aiplatform|cloudaicompanion|vertexai"
+  113  # 5. Grant roles to ALL authenticated users
+  114  echo "🔑 Granting Cloud AI Companion User role to all authenticated users..."
+  115  gcloud projects add-iam-policy-binding orghide     --member='allAuthenticatedUsers'     --role='roles/cloudaicompanion.user'     --quiet
+  116  echo "🔑 Granting Vertex AI User role to all authenticated users..."
+  117  gcloud projects add-iam-policy-binding orghide     --member='allAuthenticatedUsers'     --role='roles/aiplatform.user'     --quiet
+  118  echo "🔑 Granting AI Platform User role to all authenticated users..."
+  119  gcloud projects add-iam-policy-binding orghide     --member='allAuthenticatedUsers'     --role='roles/aiplatform.user'     --quiet
+  120  # 6. Grant roles to your specific user
+  121  echo "🔑 Granting roles to huxleysee@gmail.com..."
+  122  gcloud projects add-iam-policy-binding orghide     --member='user:huxleysee@gmail.com'     --role='roles/cloudaicompanion.user'     --quiet
+  123  gcloud projects add-iam-policy-binding orghide     --member='user:huxleysee@gmail.com'     --role='roles/aiplatform.user'     --quiet
+  124  gcloud projects add-iam-policy-binding orghide     --member='user:huxleysee@gmail.com'     --role='roles/owner'     --quiet 2>/dev/null || echo "Owner role already exists"
+  125  # 7. Grant roles to ALL service accounts in the project
+  126  echo "🔑 Granting roles to all service accounts..."
+  127  for SA in $(gcloud iam service-accounts list --format="value(email)" --project=orghide 2>/dev/null); do     if [ ! -z "$SA" ]; then         echo "  → Granting roles to $SA";         gcloud projects add-iam-policy-binding orghide             --member="serviceAccount:$SA"             --role='roles/cloudaicompanion.user'             --quiet 2>/dev/null;         gcloud projects add-iam-policy-binding orghide             --member="serviceAccount:$SA"             --role='roles/aiplatform.user'             --quiet 2>/dev/null;     fi; done
+  128  # 8. Configure Gemini settings with all features
+  129  echo "🌐 Configuring Gemini settings with all features enabled..."
+  130  # Try to update first
+  131  gcloud gemini gemini-gcp-enablement-settings update defaultGcaInstanceSetting-a6e5c105-e8e9-4c9e-9870-3e1075ee5faa     --location=global     --web-grounding-type=grounding-with-google-search     --release-channel=experimental     --no-disable-web-grounding     --project=orghide 2>/dev/null
+  132  # If update fails, create
+  133  if [ $? -ne 0 ]; then     echo "⚙️ Creating new Gemini settings...";     gcloud gemini gemini-gcp-enablement-settings create defaultGcaInstanceSetting-a6e5c105-e8e9-4c9e-9870-3e1075ee5faa         --location=global         --web-grounding-type=grounding-with-google-search         --release-channel=experimental         --description="Full Gemini features enabled for all users"         --project=orghide 2>/dev/null || echo "Settings may already exist"; fi
+  134  # 9. Set up Gemini CLI in Cloud Shell
+  135  echo "💡 Setting up Gemini CLI in Cloud Shell..."
+  136  gemini --model=gemini-2.0-flash --prompt "Hello! I'm setting up Gemini for my project orghide. Please confirm that all features are ready to use." 2>/dev/null || echo "Gemini CLI will be ready after setup"
+  137  gcloud config set project orghide
+  138  #!/bin/bash
+  139  echo "🚀 FULL ENABLEMENT: All Services, APIs, Models, and Features"
+  140  echo "============================================================"
+  141  # 1. Set project context
+  142  echo "📁 Setting project context..."
+  143  gcloud config set project orghide
+  144  gcloud config set compute/region us-central1
+  145  gcloud config set compute/zone us-central1-a
+  146  # 2. Enable ALL relevant APIs
+  147  echo "🔌 Enabling ALL APIs for project..."
+  148  APIS=(     "aiplatform.googleapis.com"     "cloudaicompanion.googleapis.com"     "vertexai.googleapis.com"     "generativelanguage.googleapis.com"     "discoveryengine.googleapis.com"     "cloudbuild.googleapis.com"     "cloudfunctions.googleapis.com"     "run.googleapis.com"     "compute.googleapis.com"     "container.googleapis.com"     "bigquery.googleapis.com"     "bigquerystorage.googleapis.com"     "cloudresourcemanager.googleapis.com"     "iam.googleapis.com"     "iamcredentials.googleapis.com"     "cloudkms.googleapis.com"     "secretmanager.googleapis.com"     "storage.googleapis.com"     "cloudscheduler.googleapis.com"     "pubsub.googleapis.com"     "servicenetworking.googleapis.com"     "serviceusage.googleapis.com"     "cloudtrace.googleapis.com"     "monitoring.googleapis.com"     "logging.googleapis.com"     "clouddebugger.googleapis.com"     "cloudprofiler.googleapis.com" )
+  149  for API in "${APIS[@]}"; do     echo "  → Enabling $API";     gcloud services enable $API --project=orghide --quiet 2>/dev/null; done
+  150  echo "⏳ Waiting for APIs to propagate..."
+  151  sleep 20
+  152  # 3. Grant FULL permissions to ALL users, service accounts, and identities
+  153  echo "🔑 Granting FULL permissions to ALL..."
+  154  # Grant to ALL authenticated users (anyone with a Google account)
+  155  ROLES=(     "roles/aiplatform.user"     "roles/cloudaicompanion.user"     "roles/aiplatform.admin"     "roles/cloudaicompanion.admin"     "roles/vertexai.user"     "roles/vertexai.admin"     "roles/run.admin"     "roles/compute.admin"     "roles/container.admin"     "roles/bigquery.admin"     "roles/storage.admin"     "roles/editor"     "roles/owner" )
+  156  for ROLE in "${ROLES[@]}"; do     echo "  → Granting $ROLE to allAuthenticatedUsers";     gcloud projects add-iam-policy-binding orghide         --member='allAuthenticatedUsers'         --role="$ROLE" --quiet 2>/dev/null; done
+  157  # 4. Grant to ALL service accounts
+  158  echo "🔑 Granting permissions to ALL service accounts..."
+  159  for SA in $(gcloud iam service-accounts list --format="value(email)" --project=orghide 2>/dev/null); do     if [ ! -z "$SA" ]; then         echo "  → $SA";         for ROLE in "${ROLES[@]}"; do             gcloud projects add-iam-policy-binding orghide                 --member="serviceAccount:$SA"                 --role="$ROLE" --quiet 2>/dev/null;         done;     fi; done
+  160  # 5. Grant specific permissions to specific service accounts
+  161  echo "🔑 Granting specific permissions to known service accounts..."
+  162  SERVICE_ACCOUNTS=(     "573465766229-compute@developer.gserviceaccount.com"     "ais-gemini-key-e70db5f9d12e4c0@573465766229.iam.gserviceaccount.com"     "service-573465766229@gcp-sa-cloudaicompanion.iam.gserviceaccount.com"     "573465766229@cloudservices.gserviceaccount.com" )
+  163  for SA in "${SERVICE_ACCOUNTS[@]}"; do     echo "  → $SA";     gcloud projects add-iam-policy-binding orghide         --member="serviceAccount:$SA"         --role='roles/owner' --quiet 2>/dev/null;     gcloud projects add-iam-policy-binding orghide         --member="serviceAccount:$SA"         --role='roles/aiplatform.admin' --quiet 2>/dev/null;     gcloud projects add-iam-policy-binding orghide         --member="serviceAccount:$SA"         --role='roles/cloudaicompanion.admin' --quiet 2>/dev/null; done
+  164  # 6. Grant to your user
+  165  echo "🔑 Granting FULL access to huxleysee@gmail.com..."
+  166  for ROLE in "${ROLES[@]}"; do     gcloud projects add-iam-policy-binding orghide         --member='user:huxleysee@gmail.com'         --role="$ROLE" --quiet 2>/dev/null; done
+  167  # 7. Configure Gemini with ALL features
+  168  echo "🌐 Configuring Gemini with ALL features..."
+  169  gcloud gemini gemini-gcp-enablement-settings update defaultGcaInstanceSetting-a6e5c105-e8e9-4c9e-9870-3e1075ee5faa     --location=global     --web-grounding-type=grounding-with-google-search     --release-channel=experimental     --no-disable-web-grounding     --enable-gemini     --project=orghide 2>/dev/null ||     gcloud gemini gemini-gcp-enablement-settings create defaultGcaInstanceSetting-a6e5c105-e8e9-4c9e-9870-3e1075ee5faa     --location=global     --web-grounding-type=grounding-with-google-search     --release-channel=experimental     --description="Full Gemini features enabled for all users"     --enable-gemini     --project=orghide 2>/dev/null
+  170  # 8. Enable Gemini for Cloud Shell always on
+  171  echo "💡 Enabling Gemini for Cloud Shell..."
+  172  gcloud config set accessibility/screen_reader true
+  173  gcloud config set interactive/gemini true
+  174  gcloud config set ai/gemini_enabled true
+  175  # 9. Create keep-alive script for Cloud Shell
+  176  echo "🔄 Creating keep-alive script for Cloud Shell..."
+  177  cat > ~/keep-alive.sh << 'KEEPALIVE'
+  178  #!/bin/bash
+  179  # Keep Cloud Shell alive
+  180  while true; do
+  181      echo -n "." >> ~/keep-alive.log
+  182      sleep 300
+  183  done
+  184  KEEPALIVE
+  185  chmod +x ~/keep-alive.sh
+  186  # 10. Create startup script for Cloud Shell
+  187  echo "🚀 Creating startup script..."
+  188  cat > ~/.customize_environment << 'CUSTOM'
+  189  #!/bin/bash
+  190  # Auto-start Gemini and keep alive
+  191  export GOOGLE_CLOUD_PROJECT=orghide
+  192  export GOOGLE_CLOUD_REGION=us-central1
+  193  export GEMINI_USE_VERTEXAI=true
+  194  # Start keep-alive in background
+  195  nohup ~/keep-alive.sh > /dev/null 2>&1 &
+  196  CUSTOM
+  197  # 11. Create .bashrc additions for always-on
+  198  echo "📝 Adding to .bashrc..."
+  199  cat >> ~/.bashrc << 'BASHRC'
+  200  # Gemini and Cloud Shell settings
+  201  export GOOGLE_CLOUD_PROJECT=orghide
+  202  export GOOGLE_CLOUD_REGION=us-central1
+  203  export GOOGLE_CLOUD_LOCATION=us-central1
+  204  export GEMINI_USE_VERTEXAI=true
+  205  export PS1="\[\033[01;32m\]\u@\h\[\033[00m\]:\[\033[01;34m\]\w\[\033[00m\]\$ "
+  206  # Auto-start keep-alive if not running
+  207  if ! pgrep -f "keep-alive.sh" > /dev/null; then
+  208      nohup ~/keep-alive.sh > /dev/null 2>&1 &
+  209  fi
+  210  # Gemini alias
+  211  alias g="gemini"
+  212  alias gv="GEMINI_USE_VERTEXAI=true gemini --model=gemini-2.0-flash"
+  213  BASHRC
+  214  source ~/.bashrc
+  215  # 12. Test Gemini
+  216  echo "🧪 Testing Gemini..."
+  217  gemini --model=gemini-2.0-flash --prompt "Hello! Please confirm that ALL features are enabled and ready." 2>/dev/null || echo "Gemini is ready! Type 'gemini' to start."
+  218  gcloud config set project orghide
+  219  curl -X POST   -H "Authorization: Bearer $(gcloud auth print-access-token)"   -H "Content-Type: application/json"   https://us-central1-aiplatform.googleapis.com/v1/projects/orghide/locations/us-central1/publishers/google/models/gemini-2.0-flash:streamGenerateContent   -d '{
+  220      "contents": [{"role": "user", "parts": [{"text": "Hello from Vertex AI!"}]}]
+  221    }'
+  222  ps aux | grep keep-alive
+  223  tail -f ~/keep-alive.log  # See dots every 5 minutes
+  224  gcloud config set project orghide
+  225  #!/bin/bash
+  226  echo "🧹 Cleaning up all connections..."
+  227  # 1. Kill all running Gemini processes
+  228  echo "Killing Gemini processes..."
+  229  pkill -f gemini 2>/dev/null
+  230  pkill -f "node.*gemini" 2>/dev/null
+  231  # 2. Kill all background keep-alive processes
+  232  echo "Killing keep-alive processes..."
+  233  pkill -f keep-alive 2>/dev/null
+  234  # 3. Kill all rclone/webdav processes
+  235  echo "Killing rclone/webdav..."
+  236  pkill -f rclone 2>/dev/null
+  237  pkill -f webdav 2>/dev/null
+  238  # 4. Kill all Python HTTP servers
+  239  echo "Killing Python servers..."
+  240  pkill -f "python.*http.server" 2>/dev/null
+  241  # 5. Kill all Node.js servers
+  242  echo "Killing Node.js servers..."
+  243  gemini
+  244  pkill -f node 2>/dev/null
+  245  # 6. Clear all ports
+  246  gemini
+  247  echo "Clearing ports..."
+  248  fuser -k 8080/tcp 2>/dev/null
+  249  fuser -k 3000/tcp 2>/dev/null
+  250  gemini
+  251  gemini
+  252  fuser -k 5000/tcp 2>/dev/null
+  253  fuser -k 8000/tcp 2>/dev/null
+  254  # 7. Clean Gemini cache
+  255  echo "Cleaning Gemini cache..."
+  256  rm -rf ~/.config/gemini/
+  257  rm -rf ~/.cache/gemini/
+  258  rm -rf ~/.local/share/gemini/
+  259  # 8. Remove old sessions
+  260  echo "Removing old sessions..."
+  261  rm -rf ~/.gemini-sessions/ 2>/dev/null
+  262  # 9. Clear tmux sessions if any
+  263  echo "Clearing tmux sessions..."
+  264  gemini auth login
+  265  export GOOGLE_APPLICATION_CREDENTIALS="$HOME/key.json"
+  266  export GOOGLE_CLOUD_PROJECT="orghide"
+  267  export GEMINI_USE_VERTEXAI="true"
+  268  # Launch with a direct command to skip the prompt
+  269  gemini --model=gemini-2.0-flash
+  270  tmux kill-server 2>/dev/null
+  271  gcloud config set project orghide
+  272  #!/bin/bash
+  273  echo "🧹 Cleaning up all connections..."
+  274  # 1. Kill all running Gemini processes
+  275  echo "Killing Gemini processes..."
+  276  pkill -f gemini 2>/dev/null
+  277  pkill -f "node.*gemini" 2>/dev/null
+  278  # 2. Kill all background keep-alive processes
+  279  echo "Killing keep-alive processes..."
+  280  pkill -f keep-alive 2>/dev/null
+  281  # 3. Kill all rclone/webdav processes
+  282  echo "Killing rclone/webdav..."
+  283  pkill -f rclone 2>/dev/null
+  284  pkill -f webdav 2>/dev/null
+  285  # 4. Kill all Python HTTP servers
+  286  echo "Killing Python servers..."
+  287  pkill -f "python.*http.server" 2>/dev/null
+  288  # 5. Kill all Node.js servers
+  289  echo "Killing Node.js servers..."
+  290  pkill -f node 2>/dev/null
+  291  # 6. Clear all ports
+  292  echo "Clearing ports..."
+  293  fuser -k 8080/tcp 2>/dev/null
+  294  fuser -k 3000/tcp 2>/dev/null
+  295  fuser -k 5000/tcp 2>/dev/null
+  296  fuser -k 8000/tcp 2>/dev/null
+  297  # 7. Clean Gemini cache
+  298  echo "Cleaning Gemini cache..."
+  299  rm -rf ~/.config/gemini/
+  300  rm -rf ~/.cache/gemini/
+  301  rm -rf ~/.local/share/gemini/
+  302  # 8. Remove old sessions
+  303  echo "Removing old sessions..."
+  304  rm -rf ~/.gemini-sessions/ 2>/dev/null
+  305  # 9. Clear tmux sessions if any
+  306  echo "Clearing tmux sessions..."
+  307  tmux kill-server 2>/dev/null
+  308  gcloud config set project orghide
+  309  #!/bin/bash
+  310  echo "🔧 Setting up Tailscale Always-On + Gemini..."
+  311  # 1. Install and configure Tailscale if not installed
+  312  echo "📦 Setting up Tailscale..."
+  313  if ! command -v tailscale &> /dev/null; then     curl -fsSL https://tailscale.com/install.sh | sh;     sudo tailscale up --accept-dns=false --accept-routes=true; fi
+  314  gcloud config set project orghide
+  315  tail -f ~/tailscale-keepalive.log  # VPN keep-alive
+  316  tail -f ~/vpn-monitor.log          # VPN reconnect
+  317  tail -f ~/wake-on-connect.log      # Wake/sleep status
+  318  ~/always-on.sh
+  319  #!/bin/bash
+  320  echo "🚀 ENABLING ALL ROLES FOR COMPUTE ENGINE SERVICE ACCOUNT"
+  321  echo "========================================================="
+  322  # Service account email
+  323  SA_EMAIL="573465766229-compute@developer.gserviceaccount.com"
+  324  PROJECT="orghide"
+  325  # 1. Set project
+  326  echo "📁 Setting project to $PROJECT..."
+  327  gcloud config set project $PROJECT
+  328  # 2. Enable ALL required APIs
+  329  echo "🔌 Enabling all required APIs..."
+  330  APIS=(     "aiplatform.googleapis.com"     "cloudaicompanion.googleapis.com"     "vertexai.googleapis.com"     "generativelanguage.googleapis.com"     "compute.googleapis.com"     "container.googleapis.com"     "bigquery.googleapis.com"     "storage.googleapis.com"     "run.googleapis.com"     "cloudfunctions.googleapis.com"     "iam.googleapis.com"     "iamcredentials.googleapis.com"     "secretmanager.googleapis.com"     "cloudkms.googleapis.com"     "cloudbuild.googleapis.com"     "servicenetworking.googleapis.com"     "pubsub.googleapis.com"     "cloudscheduler.googleapis.com"     "logging.googleapis.com"     "monitoring.googleapis.com"     "cloudtrace.googleapis.com" )
+  331  for API in "${APIS[@]}"; do     echo "  → Enabling $API";     gcloud services enable $API --project=$PROJECT --quiet 2>/dev/null; done
+  332  echo "⏳ Waiting for APIs to propagate..."
+  333  sleep 10
+  334  # 3. Grant ALL roles to the service account
+  335  echo "🔑 Granting ALL roles to $SA_EMAIL..."
+  336  # Core Gemini & Vertex AI Roles
+  337  ROLES=(
+  338      "roles/aiplatform.admin"     "roles/aiplatform.user"     "roles/aiplatform.viewer"     "roles/cloudaicompanion.admin"     "roles/cloudaicompanion.user"     "roles/vertexai.admin"     "roles/vertexai.user"     "roles/generativelanguage.admin"     "roles/generativelanguage.user"
+  339      "roles/compute.admin"     "roles/compute.instanceAdmin.v1"     "roles/compute.networkAdmin"     "roles/compute.securityAdmin"     "roles/container.admin"     "roles/container.clusterAdmin"     "roles/container.developer"
+  340      "roles/storage.admin"     "roles/storage.objectAdmin"     "roles/bigquery.admin"     "roles/bigquery.dataEditor"     "roles/bigquery.jobUser"     "roles/bigquery.user"
+  341      "roles/run.admin"     "roles/run.developer"     "roles/run.invoker"     "roles/cloudfunctions.admin"     "roles/cloudfunctions.developer"     "roles/cloudfunctions.invoker"
+  342      "roles/iam.serviceAccountAdmin"     "roles/iam.serviceAccountUser"     "roles/iam.securityAdmin"     "roles/iam.serviceAccountTokenCreator"     "roles/iam.workloadIdentityPoolAdmin"
+  343      "roles/secretmanager.admin"     "roles/cloudkms.admin"     "roles/serviceusage.apiKeysAdmin"     "roles/apikeys.keysAdmin"
+  344      "roles/servicenetworking.networksAdmin"     "roles/vpcaccess.admin"
+  345      "roles/pubsub.admin"     "roles/cloudscheduler.admin"
+  346      "roles/logging.admin"     "roles/monitoring.admin"     "roles/cloudtrace.admin"     "roles/clouddebugger.admin"
+  347      "roles/owner"     "roles/editor"     "roles/viewer"     "roles/resourcemanager.projectIamAdmin" )
+  348  for ROLE in "${ROLES[@]}"; do     echo "  → Adding $ROLE";     gcloud projects add-iam-policy-binding $PROJECT         --member="serviceAccount:$SA_EMAIL"         --role="$ROLE"         --quiet 2>/dev/null; done
+  349  # 4. Grant to ALL authenticated users (for sharing)
+  350  echo "🔑 Granting roles to allAuthenticatedUsers..."
+  351  gcloud projects add-iam-policy-binding $PROJECT     --member='allAuthenticatedUsers'     --role='roles/aiplatform.user'     --quiet 2>/dev/null
+  352  gcloud projects add-iam-policy-binding $PROJECT     --member='allAuthenticatedUsers'     --role='roles/cloudaicompanion.user'     --quiet 2>/dev/null
+  353  # 5. Grant to your user email
+  354  echo "🔑 Granting roles to huxleysee@gmail.com..."
+  355  gcloud projects add-iam-policy-binding $PROJECT     --member='user:huxleysee@gmail.com'     --role='roles/aiplatform.admin'     --quiet 2>/dev/null
+  356  gcloud projects add-iam-policy-binding $PROJECT     --member='user:huxleysee@gmail.com'     --role='roles/cloudaicompanion.admin'     --quiet 2>/dev/null
+  357  gcloud projects add-iam-policy-binding $PROJECT     --member='user:huxleysee@gmail.com'     --role='roles/owner'     --quiet 2>/dev/null
+  358  # 6. Configure Gemini settings
+  359  echo "🌐 Configuring Gemini settings..."
+  360  gcloud gemini gemini-gcp-enablement-settings update defaultGcaInstanceSetting-a6e5c105-e8e9-4c9e-9870-3e1075ee5faa     --location=global     --web-grounding-type=grounding-with-google-search     --release-channel=experimental     --no-disable-web-grounding     --enable-gemini     --project=$PROJECT 2>/dev/null || gcloud gemini gemini-gcp-enablement-settings create defaultGcaInstanceSetting-a6e5c105-e8e9-4c9e-9870-3e1075ee5faa     --location=global     --web-grounding-type=grounding-with-google-search     --release-channel=experimental     --description="Full Gemini features enabled"     --enable-gemini     --project=$PROJECT 2>/dev/null
+  361  # 7. Create credentials for the service account
+  362  echo "🔑 Creating credentials..."
+  363  gcloud iam service-accounts keys create ~/service-account-key.json     --iam-account=$SA_EMAIL     --project=$PROJECT 2>/dev/null || echo "Key already exists"
+  364  # 8. Verify roles
+  365  echo ""
+  366  echo "============================================================"
+  367  echo "📋 VERIFICATION"
+  368  echo "============================================================"
+  369  echo ""
+  370  echo "📊 Service Account Info:"
+  371  gcloud iam service-accounts describe $SA_EMAIL --project=$PROJECT
+  372  echo ""
+  373  echo "📊 IAM Bindings for $SA_EMAIL:"
+  374  gcloud projects get-iam-policy $PROJECT     --flatten="bindings[].members"     --filter="bindings.members:serviceAccount:$SA_EMAIL"     --format="table(bindings.role)" 2>/dev/null | head -20
+  375  echo ""
+  376  echo "📊 Enabled APIs:"
+  377  gcloud services list --enabled --project=$PROJECT | grep -E "aiplatform|cloudaicompanion|vertexai|compute" | head -10
+  378  echo ""
+  379  echo "============================================================"
+  380  echo "✅ COMPLETE! All roles enabled for:"
+  381  echo "   $SA_EMAIL"
+  382  echo ""
+  383  echo "📌 Next steps:"
+  384  echo "   1. Download the key: cat ~/service-account-key.json"
+  385  echo "   2. In Termux, set: export GOOGLE_APPLICATION_CREDENTIALS=\$HOME/key.json"
+  386  echo "   3. Test: gemini --model=gemini-2.0-flash"
+  387  echo ""
+  388  echo "📊 Key saved at: ~/service-account-key.json"
+  389  echo "============================================================"
+  390  geminni 
+  391  gemini 
+  392  export PROJECT_ID=$(gcloud config get-value project) && export PROJECT_NUMBER=$(gcloud projects describe $PROJECT_ID --format='value(projectNumber)') && export AGENT_NAME=cyber-guardian-${RANDOM} && uvx agent-starter-pack==0.15.4 create ${AGENT_NAME} -d agent_engine -ag -a adk@cyber-guardian-agent && cd ${AGENT_NAME} && make install && make backend && gcloud projects add-iam-policy-binding $PROJECT_ID --member='serviceAccount:service-${PROJECT_NUMBER}@gcp-sa-aiplatform-re.iam.gserviceaccount.com' --role='roles/bigquery.dataEditor' && make deploy
+  393  ph
+  394  export PROJECT_ID=$(gcloud config get-value project) && export PROJECT_NUMBER=$(gcloud projects describe $PROJECT_ID --format='value(projectNumber)') && export AGENT_NAME=cyber-guardian-${RANDOM} && uvx agent-starter-pack==0.15.4 create ${AGENT_NAME} -d agent_engine -ag -a adk@cyber-guardian-agent && cd ${AGENT_NAME} && make install && make backend && gcloud projects add-iam-policy-binding $PROJECT_ID --member='serviceAccount:service-${PROJECT_NUMBER}@gcp-sa-aiplatform-re.iam.gserviceaccount.com' --role='roles/bigquery.dataEditor' && make deploy
+  395  uvx google-agents-cli setup
+  396  from google.adk import Agent
+  397  my_omni_agent = Agent(
+  398  )
+  399  agents-cli deploy
+  400  gcloud config get-value project
+  401  adk deploy --project <OrgHide>
+  402  # 1. Define your configuration variables
+  403  export PROJECT_ID="YOUR_PROJECT_ID_HERE"
+  404  export REGION="us-central1"
+  405  export AGENT_NAME="dev-assistant-agent"
+  406  # 2. Configure gcloud to point to your project
+  407  echo "Setting active project context..."
+  408  gcloud config set project $PROJECT_ID
+  409  # 3. Enable required Cloud and GenAI APIs
+  410  echo "Enabling necessary Google Cloud Platform APIs..."
+  411  gcloud services enable     aiplatform.googleapis.com     discoveryengine.googleapis.com     secretmanager.googleapis.com     cloudbuild.googleapis.com     artifactregistry.googleapis.com
+  412  # 4. Create a clean workspace structure for your agent
+  413  echo "Initializing agent development directory..."
+  414  mkdir -p ~/$AGENT_NAME/tools ~/$AGENT_NAME/config ~/$AGENT_NAME/data
+  415  cd ~/$AGENT_NAME
+  416  # 5. Bootstrap the main configuration layout
+  417  cat << 'EOF' > agent_config.yaml
+  418  agent:
+  419    name: "OmniDevAgent"
+  420    version: "1.0.0"
+  421    region: "us-central1"
+  422    instructions: |
+  423      You are an expert autonomous software engineering agent. You have access to 
+  424      the user's code repositories, databases, and structural document stores. 
+  425      Always cross-reference grounding data stores before executing optimization tools.
+  426    model: "gemini-1.5-pro"
+  427  EOF
+  428  # 6. Create a secure placeholder template for secrets management
+  429  cat << 'EOF' > tools/secrets_helper.py
+  430  import os
+  431  from google.cloud import secretmanager
+  432  def get_secret(secret_id, project_id=os.environ.get("GOOGLE_CLOUD_PROJECT")):
+  433      """Safely retrieves keys/tokens from GCP Secret Manager without exposing them in plaintext."""
+  434      client = secretmanager.SecretManagerServiceClient()
+  435      name = f"projects/{project_id}/secrets/{secret_id}/versions/latest"
+  436      response = client.access_secret_version(request={"name": name})
+  437      return response.payload.data.decode("UTF-8")
+  438  EOF
+  439  # 7. Provide a placeholder tool structure for connecting external repos/APIs
+  440  cat << 'EOF' > tools/github_integration.py
+  441  # Template for agent workflows involving code repositories
+  442  def analyze_repository_structure(repo_url):
+  443      """Tool function used by the agent to parse linked repositories."""
+  444      # Logic for interacting with your GitHub webhook or codebase goes here
+  445      pass
+  446  EOF
+  447  echo "========================================================="
+  448  echo " SETUP COMPLETE! "
+  449  echo "========================================================="
+  450  echo "Your workspace is ready at: ~/$AGENT_NAME"
+  451  echo "API dependencies initialized successfully."
+  452  echo "========================================================="
+  453  copy
+  454  copy context
+  455  export AGENT_NAME=llm-auditor-${RANDOM} && uvx agent-starter-pack==0.15.4 create ${AGENT_NAME} -d agent_engine -ag -a adk@llm-auditor && cd ${AGENT_NAME} && make install && make backend
+  456  export AGENT_NAME=sba-${RANDOM} && uvx agent-starter-pack==0.15.4 create ${AGENT_NAME} -d agent_engine -ag -a adk@software-bug-assistant && cd ${AGENT_NAME} && make install && make backend
+  457  agenent
+  458  #!/bin/bash
+  459  # =====================================================================
+  460  # AUTOMATED ENTERPRISE DEVELOPER AGENT SETUP SCRIPT
+  461  # =====================================================================
+  462  # 1. Fetch the active project ID automatically from the Cloud Shell environment
+  463  export PROJECT_ID=$(gcloud config get-value project)
+  464  export REGION="us-central1"
+  465  export AGENT_DIR="$HOME/omni-workspace-agent"
+  466  if [ -z "$PROJECT_ID" ]; then     echo "❌ ERROR: No active Google Cloud Project detected. Please select a project first.";     exit 1; fi
+  467  echo "========================================================="
+  468  echo "🚀 Starting Deployment for Project ID: $PROJECT_ID"
+  469  echo "========================================================="
+  470  # 2. Enable necessary Google Cloud and AI APIs
+  471  echo "🔄 Step 1: Enabling Google Cloud Engine and GenAI APIs..."
+  472  gcloud services enable     aiplatform.googleapis.com     discoveryengine.googleapis.com     secretmanager.googleapis.com     cloudbuild.googleapis.com     artifactregistry.googleapis.com
+  473  # 3. Create the workspace file directory architecture
+  474  echo "📁 Step 2: Provisioning local agent workspace paths..."
+  475  mkdir -p $AGENT_DIR/tools $AGENT_DIR/data $AGENT_DIR/config
+  476  cd $AGENT_DIR
+  477  # 4. Generate the main Agent Configuration File
+  478  echo "📝 Step 3: Initializing agent behavior configuration layout..."
+  479  cat << 'EOF' > config/agent_config.yaml
+agent:
+  name: "WorkspaceDevAgent"
+  version: "1.0.0"
+  region: "us-central1"
+  model: "gemini-1.5-pro"
+  instructions: |
+    You are an autonomous senior developer workspace agent. You have secure 
+    read/write clearance for user repositories, database architectures, and systems.
+    Always query your connected data grounding stores to verify technical layout 
+    before proposing script additions or triggering deployments.
+EOF
+
+  480  # 5. Create a secure utility module to read tokens from Secret Manager
+  481  echo "🔒 Step 4: Creating security layers for external credentials..."
+  482  cat << 'EOF' > tools/credentials.py
+import os
+from google.cloud import secretmanager
+
+def load_secure_token(secret_name, project=os.environ.get("GOOGLE_CLOUD_PROJECT")):
+    """
+    Safely accesses external service keys (GitHub tokens, webhooks) 
+    from GCP Secret Manager, ensuring credentials never leak in logs or code.
+    """
+    try:
+        client = secretmanager.SecretManagerServiceClient()
+        resource_path = f"projects/{project}/secrets/{secret_name}/versions/latest"
+        response = client.access_secret_version(request={"name": resource_path})
+        return response.payload.data.decode("UTF-8")
+    except Exception as e:
+        print(f"Error pulling secret {secret_name}: {e}")
+        return None
+EOF
+
+  483  # 6. Create a placeholder toolkit file for codebase repository integrations
+  484  echo "🛠️ Step 5: Structuring agent toolkits..."
+  485  cat << 'EOF' > tools/workspace_tools.py
+def analyze_codebase_context(target_repo):
+    """
+    Agent tool designed to evaluate code syntax, directory mapping, 
+    and identify architecture dependencies.
+    """
+    # Custom automation/crawling logic will live here
+    pass
+EOF
+
+  486  # 7. Setup the runtime control script
+  487  cat << 'EOF' > run_agent.py
+import os
+from tools.credentials import load_secure_token
+
+print("=========================================================")
+print("🤖 OMNI DEVELOPER AGENT SUBSYSTEMS ONLINE")
+print(f"Target Project Context: {os.environ.get('GOOGLE_CLOUD_PROJECT')}")
+print("=========================================================")
+print("Agent is initialized and waiting for data workspace grounding stores...")
+EOF
+
+  488  # 8. Set environmental flags for execution verification
+  489  export GOOGLE_CLOUD_PROJECT=$PROJECT_ID
+  490  echo "export GOOGLE_CLOUD_PROJECT=$PROJECT_ID" >> ~/.bashrc
+  491  echo ""
+  492  echo "========================================================="
+  493  echo " ✅ SETUP COMPLETE & ENVIRONMENT READY!"
+  494  echo "========================================================="
+  495  echo "Your secure agent files are located at: $AGENT_DIR"
+  496  echo "Run 'python3 run_agent.py' inside the folder to boot."
+  497  echo "========================================================="
+  498  #!/bin/bash
+  499  # =====================================================================
+  500  # SECURE SECURE AUTOMATION PLATFORM SETUP
+  501  # =====================================================================
+  502  # 1. Automatically fetch the current context variables
+  503  export PROJECT_ID=$(gcloud config get-value project)
+  504  export REGION="us-central1"
+  505  export SUPER_ADMIN_EMAIL="huxleysee@gmail.com"
+  506  export WORKSPACE_DIR="$HOME/secure-rag-agent"
+  507  if [ -z "$PROJECT_ID" ]; then     echo "❌ ERROR: No active Google Cloud Project detected. Select a project context.";     exit 1; fi
+  508  echo "========================================================="
+  509  echo "🔒 Starting Enterprise Infrastructure Configuration"
+  510  echo "Project: $PROJECT_ID"
+  511  echo "Admin Identity: $SUPER_ADMIN_EMAIL"
+  512  echo "========================================================="
+  513  # 2. Enable Advanced GenAI, Analytics, and Governance APIs
+  514  echo "⚙️ Enabling necessary platform services..."
+  515  gcloud services enable     aiplatform.googleapis.com     discoveryengine.googleapis.com     secretmanager.googleapis.com     iap.googleapis.com     compute.googleapis.com
+  516  # 3. Provision the Identity and Access Management (IAM) Roles
+  517  echo "👥 Initializing Least Privilege IAM bindings..."
+  518  # Bind your admin account to the core Vertex AI and Discovery Engine manager roles
+  519  gcloud projects add-iam-policy-binding $PROJECT_ID     --member="user:$SUPER_ADMIN_EMAIL"     --role="roles/aiplatform.admin"
+  520  gcloud projects add-iam-policy-binding $PROJECT_ID     --member="user:$SUPER_ADMIN_EMAIL"     --role="roles/discoveryengine.admin"
+  521  # 4. Generate the Protected Workspace and Core Structure
+  522  mkdir -p $WORKSPACE_DIR/src $WORKSPACE_DIR/secure_keys $WORKSPACE_DIR/data
+  523  cd $WORKSPACE_DIR
+  524  # 5. Create a session persistence bootstrapper
+  525  echo "🔄 Creating persistent execution controller..."
+  526  cat << 'EOF' > boot_persistent.sh
+#!/bin/bash
+# Using tmux allows scripts to execute indefinitely regardless of Cloud Shell connectivity status
+if ! command -v tmux &> /dev/null; then
+    sudo apt-get update && sudo apt-get install -y tmux
+fi
+
+echo "Spinning up persistent background agent channel..."
+tmux new-session -d -s omni_agent_session 'python3 src/agent_runtime.py'
+echo "Agent background session started successfully. View logs using: tmux attach -t omni_agent_session"
+EOF
+
+  527  chmod +x boot_persistent.sh
+  528  # 6. Generate the RAG Configuration Architecture
+  529  echo "🛠️ Creating RAG Orchestration Module..."
+  530  cat << 'EOF' > src/agent_runtime.py
+import os
+import sys
+from google.cloud import resourcemanager_v3
+
+def verify_runtime_environment():
+    print("---------------------------------------------------------")
+    print("🛡️ SECURE DISCOVERY ENGINE RUNTIME CONTEXT ENGINE INITIALIZED")
+    print(f"Active Secured Domain: {os.environ.get('GOOGLE_CLOUD_PROJECT')}")
+    print("---------------------------------------------------------")
+
+if __name__ == "__main__":
+    verify_runtime_environment()
+    # Main execution loop remains active to poll tasks securely
+    import time
+    while True:
+        time.sleep(60)
+EOF
+
+  531  echo "========================================================="
+  532  echo " ✅ INFRASTRUCTURE AND ACCESS CONTROLS READY"
+  533  echo "========================================================="
+  534  echo "Secure workspace established at: $WORKSPACE_DIR"
+  535  echo "To ensure 24/7 background execution, run: ./boot_persistent.sh"
+  536  echo "========================================================="
+  537  history > my_shell_history.txt

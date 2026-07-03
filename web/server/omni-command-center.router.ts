@@ -1,11 +1,19 @@
 import { protectedProcedure, router } from "./_core/trpc";
 import { z } from "zod";
+import { OpenClawOrchestrator } from "../../apps/openclaw-gateway/orchestrator";
+
+const orchestrator = new OpenClawOrchestrator();
 
 export const omniCommandCenterRouter = router({
   /**
    * List available AI models
    */
   listModels: protectedProcedure.query(async ({ ctx }) => {
+    orchestrator.dispatch({
+        type: 'COMMAND',
+        payload: { action: 'LIST_MODELS_REQUESTED' },
+        targetAgent: 'gateway'
+    });
     return [
       {
         id: "omni-1-lite",

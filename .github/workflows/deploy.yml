@@ -1,0 +1,29 @@
+name: Unified End-to-End Deploy
+
+on:
+  push:
+    branches: [ main ]
+
+jobs:
+  build-and-deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v3
+        with:
+          version: 9
+      - name: Install dependencies
+        run: pnpm install
+      - name: Build Unified Backend
+        run: pnpm --filter unified-backend build
+      - name: Build Web App
+        run: pnpm --filter omni-agents-web build
+      - name: Setup Terraform
+        uses: hashicorp/setup-terraform@v3
+        with:
+          terraform_token: ${{ secrets.TERRAFORM_TOKEN }}
+      - name: Deploy Infrastructure
+        run: pnpm deploy:infra
+        env:
+          GCP_PROJECT_ID: ${{ secrets.GCP_PROJECT_ID }}
